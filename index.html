@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wawa — Product Vision 2027</title>
+<style>
+:root{
+  --purple:#7F77DD;--purple-l:#EEEDFE;--purple-d:#3C3489;
+  --teal:#1D9E75;--teal-l:#E1F5EE;--teal-d:#085041;
+  --amber:#BA7517;--amber-l:#FAEEDA;--amber-d:#633806;
+  --coral:#D85A30;--coral-l:#FAECE7;--coral-d:#712B13;
+  --blue:#378ADD;--blue-l:#E6F1FB;--blue-d:#0C447C;
+  --red:#E24B4A;--red-l:#FCEBEB;--red-d:#501313;
+  --gray:#888780;--gray-l:#F1EFE8;--gray-d:#444441;
+  --text:#1c1c1a;--text2:#5f5e5a;--text3:#9c9a92;
+  --bg:#f7f6f3;--card:#fff;
+  --brd:rgba(0,0,0,0.08);--brd2:rgba(0,0,0,0.05);
+  --r:10px;--rsm:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+[contenteditable]{outline:none;border-radius:3px;transition:background .15s}
+[contenteditable]:hover{background:rgba(127,119,221,.05)}
+[contenteditable]:focus{background:rgba(127,119,221,.09);box-shadow:0 0 0 1px rgba(127,119,221,.25)}
+.hdr{background:var(--card);border-bottom:1px solid var(--brd2);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.logo{width:32px;height:32px;border-radius:7px;background:var(--purple);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav{background:var(--card);border-bottom:1px solid var(--brd2);padding:0 24px;display:flex;overflow-x:auto}
+.ntab{padding:11px 16px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;white-space:nowrap;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:6px}
+.ntab.on{color:var(--purple);border-bottom-color:var(--purple)}
+.ntab-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.main{max-width:1080px;margin:0 auto;padding:24px}
+.btn{font-size:12px;padding:5px 12px;border:1px solid var(--brd);border-radius:var(--rsm);background:var(--card);color:var(--text2);cursor:pointer;font-family:inherit}
+.card{background:var(--card);border:1px solid var(--brd2);border-radius:var(--r);padding:18px 22px;margin-bottom:14px}
+.prod-header{border-radius:var(--r);padding:20px 24px;margin-bottom:16px;border:1px solid transparent}
+.feat-group{margin-bottom:20px}
+.feat-group-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.feat-card{background:var(--card);border:1px solid var(--brd2);border-radius:var(--r);padding:14px 16px;cursor:pointer}
+.feat-card.open{border-color:var(--purple)}
+.feat-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.feat-card-title{font-size:13px;font-weight:600;color:var(--text);line-height:1.4;flex:1}
+.feat-card-desc{font-size:12px;color:var(--text2);line-height:1.6;display:none}
+.feat-card.open .feat-card-desc{display:block}
+.ai-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(127,119,221,.15);color:var(--purple-d);white-space:nowrap;flex-shrink:0}
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.vision-hero{background:var(--purple);border-radius:var(--r);padding:28px 32px;margin-bottom:20px;color:#fff}
+.vision-hero h1{font-size:24px;font-weight:700;line-height:1.3;margin-bottom:10px}
+.vision-hero p{font-size:14px;opacity:.85;line-height:1.7;max-width:680px}
+.vision-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.vm{background:rgba(255,255,255,.15);border-radius:var(--rsm);padding:12px 16px}
+.vm-val{font-size:22px;font-weight:700;color:#fff}
+.vm-lbl{font-size:11px;color:rgba(255,255,255,.75);margin-top:2px}
+.ai-section{background:var(--purple-l);border:1px solid rgba(127,119,221,.2);border-radius:var(--r);padding:18px 22px;margin-bottom:14px}
+@media(max-width:680px){.main{padding:14px}.feat-grid{grid-template-columns:1fr}.vision-metrics{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="logo">W</div>
+    <div>
+      <div style="font-size:15px;font-weight:600">Wawa — Product Vision 2027 & Reverse Roadmap</div>
+      <div style="font-size:12px;color:var(--text2)">Visión de largo plazo · Construyendo desde el futuro al presente</div>
+    </div>
+  </div>
+  <button class="btn" onclick="window.print()">Exportar PDF</button>
+</div>
+<div class="nav">
+  <button class="ntab on"  onclick="gv('vision',this)"><span class="ntab-dot" style="background:var(--purple)"></span>Visión 2027</button>
+  <button class="ntab" onclick="gv('cms',this)"><span class="ntab-dot" style="background:var(--purple)"></span>CMS</button>
+  <button class="ntab" onclick="gv('driver',this)"><span class="ntab-dot" style="background:var(--coral)"></span>Driver App</button>
+  <button class="ntab" onclick="gv('partner',this)"><span class="ntab-dot" style="background:var(--coral)"></span>Portal Partner</button>
+  <button class="ntab" onclick="gv('b2b',this)"><span class="ntab-dot" style="background:var(--teal)"></span>Portal B2B</button>
+  <button class="ntab" onclick="gv('app',this)"><span class="ntab-dot" style="background:var(--amber)"></span>Wawa App</button>
+  <button class="ntab" onclick="gv('ai',this)"><span class="ntab-dot" style="background:var(--blue)"></span>Estrategia IA</button>
+  <button class="ntab" onclick="gv('roadmap',this)"><span class="ntab-dot" style="background:var(--teal)"></span>Roadmap inverso</button>
+  <button class="ntab" onclick="gv('q2detail',this)"><span class="ntab-dot" style="background:var(--red)"></span>Q2 2026 — Fases</button>
+</div>
+<div class="main" id="main"></div>
+
+<script>
+var CV = "vision";
+var OC = {};
+
+var PRODS = {
+  cms:    {label:"CMS",           color:"#7F77DD", bg:"#EEEDFE", dark:"#3C3489"},
+  driver: {label:"Driver App",    color:"#D85A30", bg:"#FAECE7", dark:"#712B13"},
+  partner:{label:"Portal Partner",color:"#D85A30", bg:"#FAECE7", dark:"#712B13"},
+  b2b:    {label:"Portal B2B",    color:"#1D9E75", bg:"#E1F5EE", dark:"#085041"},
+  app:    {label:"Wawa App",      color:"#BA7517", bg:"#FAEEDA", dark:"#633806"},
+};
+
+var VISION = {
+  cms:{
+    tagline:"El sistema nervioso central de Wawa",
+    sub:"En 2027, el CMS es el cerebro operativo de Wawa: predice problemas antes de que ocurran, formula costos automáticamente por duty, asigna recursos de forma autónoma y convierte la operación en un activo de datos que retroalimenta cada decisión del negocio.",
+    color:"#7F77DD",bg:"#EEEDFE",dark:"#3C3489",
+    groups:[
+      {title:"Control Room autónomo",icon:"◉",features:[
+        {id:"c1",title:"Mapa de flota en tiempo real 100%",ai:false,desc:"Visibilidad completa de cada unidad activa. Estado del duty, posición GPS, velocidad y desvíos. CECON deja de usar el teléfono para ubicar unidades.",phase:"CP"},
+        {id:"c2",title:"Alertas proactivas con IA predictiva",ai:true,desc:"El sistema detecta patrones históricos y emite alertas antes de que ocurra un retraso. Pasa de reactivo a predictivo.",phase:"MP"},
+        {id:"c3",title:"Dashboard de PDI en tiempo real",ai:false,desc:"El PDI calculado en tiempo real por duty, ruta, partner y ciudad.",phase:"CP"},
+        {id:"c4",title:"Resolución asistida de incidencias por IA",ai:true,desc:"La IA sugiere la acción correctiva óptima cuando ocurre una incidencia.",phase:"LP"},
+      ]},
+      {title:"Planificación inteligente y costos",icon:"◈",features:[
+        {id:"c5",title:"Formulación automatizada de costos por duty",ai:true,desc:"Cálculo automático del costo de cada duty. Core del negocio: desbloquea decisiones de planificación y transparencia con stakeholders.",phase:"MP"},
+        {id:"c6",title:"Motor de planificación con IA de demanda",ai:true,desc:"Analiza datos históricos para predecir demanda por circuito. Sugiere nuevas rutas, frecuencias óptimas y tamaño de flota.",phase:"LP"},
+        {id:"c7",title:"Asignación automática de partners",ai:true,desc:"Motor que asigna partner y unidad óptima para cada duty sin intervención de CECON.",phase:"MP"},
+        {id:"c8",title:"Simulador de escenarios de negocio",ai:true,desc:"La IA proyecta ocupación, margen y PDI resultante antes de ejecutar cambios.",phase:"LP"},
+      ]},
+      {title:"Gestión de partners y conductores",icon:"◇",features:[
+        {id:"c10",title:"Scoring automático de partners y conductores",ai:true,desc:"Cálculo continuo del Tier A/B/C basado en PDI, incidencias, boarding, puntualidad y cumplimiento.",phase:"MP"},
+        {id:"c11",title:"Catálogo y módulo de incidencias con IA",ai:true,desc:"La IA clasifica la incidencia, sugiere la gravedad e identifica al actor responsable.",phase:"MP"},
+        {id:"c12",title:"Panel de gestión de flota y onboarding",ai:false,desc:"Alta de nuevos partners con checklist digital, inspección fotográfica y contrato digital.",phase:"CP"},
+        {id:"c13",title:"Alertas de riesgo de churn de partners",ai:true,desc:"La IA identifica patrones que preceden la salida de un partner y alerta al equipo.",phase:"LP"},
+      ]},
+      {title:"Datos y business intelligence",icon:"◆",features:[
+        {id:"c14",title:"Consistencia de datos — fuente única de verdad",ai:false,desc:"Auditoría y limpieza de todos los datos del CMS. Base obligatoria para que la información sea idéntica y confiable en todos los productos.",phase:"CP"},
+        {id:"c15",title:"Data warehouse unificado",ai:false,desc:"Una sola fuente de verdad que integra CMS, ODOO, HubSpot y Vikua.",phase:"MP"},
+        {id:"c16",title:"Reportes ejecutivos automáticos con narrativa IA",ai:true,desc:"Resúmenes ejecutivos en lenguaje natural generados semanalmente.",phase:"LP"},
+        {id:"c17",title:"Medición de métricas con Google Analytics",ai:false,desc:"Instrumentación con GA4. Funnel de activación, retención por cohorte y análisis de flujo de usuario.",phase:"CP"},
+      ]},
+    ]
+  },
+  driver:{
+    tagline:"El copiloto digital del conductor Wawa",
+    sub:"En 2027, la Driver App es el sistema operativo del conductor: recibe su ruta, guía cada parada, confirma boardings automáticamente, reporta incidencias y muestra su desempeño al cierre de cada servicio.",
+    color:"#D85A30",bg:"#FAECE7",dark:"#712B13",
+    groups:[
+      {title:"Activación y asignación",icon:"◉",features:[
+        {id:"d1",title:"Activación por QR del partner",ai:false,desc:"El partner genera un QR que el conductor escanea para activarse automáticamente.",phase:"CP"},
+        {id:"d2",title:"Vista de duties del día y la semana",ai:false,desc:"El conductor ve todos sus servicios con detalle: ruta, horario, unidad, paradas y lista de pasajeros.",phase:"CP"},
+        {id:"d3",title:"Selección y confirmación de unidad por placa",ai:false,desc:"El conductor confirma la unidad. La asociación queda registrada para trazabilidad y facturación.",phase:"CP"},
+      ]},
+      {title:"Ejecución del servicio",icon:"◈",features:[
+        {id:"d4",title:"Navegación hacia el punto de inicio (Loconav)",ai:false,desc:"Deep link a navegación GPS hasta el punto de inicio del duty.",phase:"CP"},
+        {id:"d5",title:"Restricción de apertura por GPS",ai:false,desc:"El duty solo se puede abrir si el conductor está en radio de 2 km del punto de inicio.",phase:"CP"},
+        {id:"d6",title:"Lista de pasajeros por parada con boarding",ai:false,desc:"El conductor ve quién debe subir en cada parada y confirma o reporta ausencia.",phase:"CP"},
+        {id:"d7",title:"Trazabilidad GPS continua cada 10 segundos",ai:false,desc:"Transmisión de ubicación en tiempo real a CMS, Portal Partner y Wawa App.",phase:"CP"},
+        {id:"d8",title:"Reporte de incidencias en 1 tap",ai:false,desc:"Canal formal para reportar cualquier falla durante el duty. Reemplaza el WhatsApp informal.",phase:"CP"},
+      ]},
+      {title:"Cierre y desempeño",icon:"◆",features:[
+        {id:"d9",title:"Cierre del duty con resumen y score del día",ai:false,desc:"Al terminar, el conductor ve su puntaje: boarding capturado, puntualidad, incidencias.",phase:"CP"},
+        {id:"d10",title:"Notificaciones inteligentes de operación",ai:true,desc:"La IA filtra y prioriza las notificaciones al conductor.",phase:"MP"},
+        {id:"d11",title:"Historial de servicios y evolución del score",ai:false,desc:"El conductor puede ver su historial completo y evolución de su Tier.",phase:"MP"},
+      ]},
+    ]
+  },
+  partner:{
+    tagline:"Del proveedor al operador estratégico",
+    sub:"En 2027, el Portal Partner es el sistema operativo del negocio del socio: gestiona su flota con Loconav, maximiza ingresos con tarifas automáticas, accede a financiamiento y crece hacia el modelo de operador-empresario.",
+    color:"#D85A30",bg:"#FAECE7",dark:"#712B13",
+    groups:[
+      {title:"Operación diaria",icon:"◉",features:[
+        {id:"p1",title:"Vista de duties y confirmación de disponibilidad",ai:false,desc:"El socio ve sus duties y confirma disponibilidad con un clic. Alerta automática a CECON si hay baja.",phase:"MP"},
+        {id:"p2",title:"Loconav — navegación y monitoreo de flota",ai:false,desc:"El partner monitorea en tiempo real la posición de sus unidades activas y recibe alertas de desvíos.",phase:"CP"},
+        {id:"p3",title:"Gestión de conductores y unidades",ai:false,desc:"Alta/baja de conductores, documentos, vigencia de licencias y asignación a unidades.",phase:"MP"},
+        {id:"p4",title:"Notificaciones inteligentes de operación",ai:true,desc:"El sistema notifica al partner solo lo que requiere su atención.",phase:"MP"},
+      ]},
+      {title:"Finanzas y crecimiento",icon:"◈",features:[
+        {id:"p5",title:"Vista de facturas y pagos — con tarifas aceptadas",ai:false,desc:"Prerequisito: el partner debe haber aceptado las condiciones de tarifa automatizada. Sin tarifas acordadas, la predictibilidad financiera no es posible.",phase:"CP"},
+        {id:"p6",title:"Wawa Impulso — adelanto de liquidez inteligente",ai:true,desc:"La IA determina la elegibilidad automáticamente. Desembolso antes del día 15, recuperación al día 30. Fee del 8%.",phase:"MP"},
+        {id:"p7",title:"Dashboard financiero con proyección IA",ai:true,desc:"El partner ve cuánto generó y cuánto generará el próximo mes.",phase:"MP"},
+        {id:"p8",title:"Wawa Leasing — acceso a financiamiento de flota",ai:false,desc:"Bajo el modelo DSP, el partner accede a nuevas unidades bajo contrato de leasing.",phase:"LP"},
+      ]},
+      {title:"Score, ranking y beneficios",icon:"◇",features:[
+        {id:"p9",title:"Score Tier A/B/C con breakdown completo",ai:false,desc:"El partner ve su Tier actual con el peso de cada componente y acciones para mejorar.",phase:"MP"},
+        {id:"p10",title:"Ecosistema de beneficios Wawa para socios",ai:false,desc:"El Tier A desbloquea beneficios progresivos: Impulso, prioridad en asignación, Leasing y formación.",phase:"LP"},
+        {id:"p11",title:"Validación y disputa de incidencias",ai:false,desc:"El partner acepta o disputa incidencias con evidencia. SLA de 48 horas.",phase:"MP"},
+        {id:"p12",title:"Academia Wawa — formación personalizada con IA",ai:true,desc:"Formación online para conductores con path adaptado por IA.",phase:"LP"},
+      ]},
+    ]
+  },
+  b2b:{
+    tagline:"El centro de control de beneficios para los empleados",
+    sub:"En 2027, el Portal B2B va más allá de la movilidad. Es el centro de control de todos los beneficios corporativos: movilidad, perks, formación, people analytics y comunicación interna.",
+    color:"#1D9E75",bg:"#E1F5EE",dark:"#085041",
+    groups:[
+      {title:"Visibilidad y trazabilidad",icon:"◉",features:[
+        {id:"b1",title:"Mapa en vivo de toda la operación del cliente",ai:false,desc:"El cliente ve en tiempo real la posición de cada unidad con ETA a cada parada.",phase:"CP"},
+        {id:"b2",title:"Customer Success Weekly Pulse automatizado",ai:true,desc:"Reporte semanal en lenguaje natural. Primer touchpoint de valor tecnológico con el cliente.",phase:"CP"},
+        {id:"b3",title:"Reportería inteligente de movimientos de colaboradores",ai:true,desc:"Dashboard de boarding, puntualidad y ocupación. La IA genera insights automáticos.",phase:"MP"},
+        {id:"b4",title:"Alertas en tiempo real de incidencias",ai:false,desc:"Push notification al cliente cuando ocurre una incidencia en su servicio.",phase:"MP"},
+      ]},
+      {title:"Billing y gestión financiera",icon:"◈",features:[
+        {id:"b5",title:"Centro de billing completo",ai:false,desc:"Facturas con detalle, registro de pagos, contratación de servicios, reportes financieros, carga de saldo y asignación.",phase:"MP"},
+        {id:"b6",title:"Prepago y gestión de saldo corporativo",ai:false,desc:"El empleador carga saldo asignable a rutas, rentals o Wawa Perks por colaborador.",phase:"MP"},
+        {id:"b7",title:"Política de suspensión y bloqueo automático",ai:false,desc:"Alerta D+25 de mora. Bloqueo automático D+30.",phase:"MP"},
+      ]},
+      {title:"Gestión autónoma",icon:"◇",features:[
+        {id:"b8",title:"Alta y baja de empleados con autogestión",ai:false,desc:"RRHH gestiona empleados sin contactar a CECON. CSV, nómina o alta individual.",phase:"MP"},
+        {id:"b9",title:"Portal de rentals y live en autogestión",ai:false,desc:"El cliente solicita rental o servicio live directamente. Cotización automática.",phase:"MP"},
+        {id:"b10",title:"Creación de rutas asistida por IA",ai:true,desc:"RRHH indica O&D. La IA sugiere el trazado óptimo y número de unidades.",phase:"LP"},
+        {id:"b11",title:"Gestión de múltiples sedes y centros de costo",ai:false,desc:"Empresas con varias sedes gestionan movilidad y beneficios de forma independiente.",phase:"LP"},
+      ]},
+      {title:"Centro de beneficios corporativos",icon:"◆",features:[
+        {id:"b12",title:"Wawa Perks — asignación y gestión de beneficios",ai:false,desc:"El empleador activa y asigna Wawa Perks: descuentos, seguros, bienestar.",phase:"LP"},
+        {id:"b13",title:"People analytics — estadísticas del personal",ai:true,desc:"Dashboard de movilidad, ocupación, asistencia y engagement con beneficios.",phase:"LP"},
+        {id:"b14",title:"Transparencia rutas cerradas → compartidas (cashback)",ai:true,desc:"La IA identifica asientos vacíos y muestra la oportunidad de cashback al cliente.",phase:"LP"},
+        {id:"b15",title:"Wawa Amplify — comunicación interna en flota",ai:true,desc:"Campañas de comunicación interna en la Wawa App durante el viaje.",phase:"LP"},
+      ]},
+    ]
+  },
+  app:{
+    tagline:"El compañero de servicios diarios que mejora la vida del colaborador latinoamericano",
+    sub:"En 2027, la Wawa App no es solo transporte. Es la plataforma de beneficios en el bolsillo del colaborador: viaja, paga, accede a perks, Wi-Fi, contenido a bordo y se conecta con su comunidad.",
+    color:"#BA7517",bg:"#FAEEDA",dark:"#633806",
+    groups:[
+      {title:"Onboarding y descubrimiento",icon:"◉",features:[
+        {id:"a1",title:"Onboarding personalizado con IA",ai:true,desc:"La IA detecta la ubicación del usuario y genera un onboarding personalizado con rutas cercanas.",phase:"MP"},
+        {id:"a2",title:"Mapa de circuitos y paradas verificadas",ai:false,desc:"Vista de mapa con circuitos disponibles, paradas verificadas, horarios y frecuencias.",phase:"CP"},
+        {id:"a3",title:"Failed bookings + búsqueda abierta O&D",ai:false,desc:"Búsqueda por origen/destino. Si no hay ruta, se captura el failed booking para planning.",phase:"CP"},
+        {id:"a4",title:"Lista de espera y referidos para nuevas rutas",ai:true,desc:"Con la base de failed bookings activa, el usuario entra a lista de espera y hace Pool de demanda con compañeros.",phase:"MP"},
+        {id:"a5",title:"Perfil de viaje aprendido por IA",ai:true,desc:"Después de 5 viajes, la app predice el próximo viaje del usuario.",phase:"LP"},
+      ]},
+      {title:"Experiencia del viaje",icon:"◈",features:[
+        {id:"a6",title:"Trazabilidad completa del viaje",ai:false,desc:"Tracking en tiempo real de la unidad. ETA dinámico actualizado con datos históricos.",phase:"CP"},
+        {id:"a7",title:"Notificaciones inteligentes contextuales",ai:true,desc:"La IA decide qué notificación enviar y cuándo según el patrón del usuario.",phase:"MP"},
+        {id:"a8",title:"Boarding automatizado QR y GPS",ai:false,desc:"QR en la unidad para escaneo desde la app. Fallback GPS en radio de 30m.",phase:"CP"},
+        {id:"a9",title:"Navegación del viaje — caminata y seguimiento",ai:false,desc:"Instrucciones de caminata al punto Wawa más cercano y seguimiento durante el viaje.",phase:"MP"},
+        {id:"a10",title:"Servicios a bordo — monetización para el partner",ai:false,desc:"El pasajero accede a servicios a bordo. El partner los monetiza con Wawa.",phase:"LP"},
+        {id:"a11",title:"Wi-Fi y contenido con Cisneros Media",ai:false,desc:"Conectividad Wi-Fi y contenido premium en alianza con Cisneros Media.",phase:"LP"},
+      ]},
+      {title:"Pagos y red abierta",icon:"◇",features:[
+        {id:"a12",title:"Multi-método de pago — Zigi",ai:false,desc:"Tarjeta, transferencia y pago móvil por país via Zigi.",phase:"CP"},
+        {id:"a13",title:"Wawa Pay — saldo y gestión de wallet",ai:false,desc:"El usuario recarga saldo Wawa y paga sus viajes desde el wallet.",phase:"LP"},
+        {id:"a14",title:"Suscripciones y paquetes de viaje con IA",ai:true,desc:"La IA sugiere el paquete óptimo según el patrón de uso.",phase:"LP"},
+        {id:"a15",title:"Rentals y live desde la Wawa App",ai:false,desc:"El usuario solicita un rental ad-hoc directamente desde la app.",phase:"MP"},
+      ]},
+      {title:"Perks, comunidad y ecosistema",icon:"◆",features:[
+        {id:"a16",title:"Wawa Perks — beneficios por frecuencia",ai:true,desc:"Puntos por cada viaje. Beneficios personalizados por IA.",phase:"LP"},
+        {id:"a17",title:"NPS automático e inteligente por viaje",ai:true,desc:"La IA decide si pedir feedback y adapta la pregunta al contexto.",phase:"MP"},
+        {id:"a18",title:"Programa de referidos inteligente",ai:true,desc:"La IA identifica usuarios satisfechos y les ofrece referidos en el momento óptimo.",phase:"MP"},
+        {id:"a19",title:"Wawa Amplify — contenido y banners contextuales",ai:true,desc:"Banners y contenido patrocinado. La IA selecciona el más relevante.",phase:"LP"},
+        {id:"a20",title:"Páginas web corporativas por mercado",ai:false,desc:"Sitios para Venezuela, Colombia y Guatemala.",phase:"CP"},
+      ]},
+    ]
+  },
+};
+
+var AI_PILLARS = [
+  {title:"Fundamento: datos limpios primero",color:"#E24B4A",desc:"Antes de entrenar cualquier modelo, hay que segmentar y estructurar el histórico de operación manual. El modelo aprende sobre lo manual antes de automatizar.",use_cases:["Segmentación de datos operativos por tipo de servicio, país y partner","Captura estructurada del histórico de operación manual","Entrenamiento incremental desde la operación actual"]},
+  {title:"Predicción operativa",color:"#7F77DD",desc:"Modelos de ML que anticipan retrasos, bajas de flota y picos de demanda. Requiere histórico estructurado.",use_cases:["Predicción de retrasos por ruta, hora y condiciones","Alerta temprana de riesgo de baja de partner","Predicción de demanda por circuito y día"]},
+  {title:"Optimización de recursos",color:"#1D9E75",desc:"Algoritmos para asignación de flota, diseño de rutas y formulación automática de costos por duty.",use_cases:["Asignación automática óptima de partner a duty","Formulación de costo por duty sin intervención manual","Optimización de frecuencias según ocupación"]},
+  {title:"Personalización del usuario",color:"#BA7517",desc:"Modelos que adaptan la experiencia de la Wawa App a cada colaborador.",use_cases:["Perfil de viaje aprendido: tu bus sale en 23 min","Paquetes de viaje sugeridos por uso histórico","Lista de espera inteligente para nuevas rutas"]},
+  {title:"Inteligencia comercial",color:"#D4537E",desc:"IA para crecer las ventas: identificar oportunidades, atender inbound y hacer outbound proactivo.",use_cases:["Identificar usuarios en rutas similares y ofrecerles rutas nuevas","Atender llamadas inbound de ventas con IA conversacional","Llamadas outbound de ofertas a prospectos identificados"]},
+  {title:"Inteligencia de negocio",color:"#378ADD",desc:"Modelos que transforman datos operativos en decisiones estratégicas.",use_cases:["Reportes ejecutivos en lenguaje natural para el C-Level","Detección de churn de partners y clientes B2B","Cashback: rutas cerradas con asientos vacíos → compartidas"]},
+  {title:"Experiencia conversacional",color:"#D85A30",desc:"Interfaces conversacionales para CECON, partners y clientes en lenguaje natural.",use_cases:["CECON: ¿Cuántas unidades retrasadas hay ahora?","Partner: ¿Cuánto voy a cobrar este mes?","B2B: ¿Cómo estuvo la puntualidad de mi empresa esta semana?"]},
+  {title:"Calidad y compliance",color:"#888780",desc:"IA para detección de anomalías: desvíos de ruta, conductores de riesgo, incidencias recurrentes.",use_cases:["Detección de desvíos de ruta en tiempo real","Score de riesgo de conductor por comportamiento","Clasificación automática de incidencias por gravedad"]},
+];
+
+var ROADMAP = [
+  {year:"Q4 2027",label:"Estado objetivo",color:"#1D9E75",
+   subtitle:"Wawa es la plataforma dominante de beneficios corporativos y movilidad en LATAM. Los 5 productos operan integrados con IA. PDI >98% sostenido. Revenue >$1M MRR.",
+   items:[
+    {prod:"cms",title:"IA de demanda y simulador de escenarios",desc:"Planificación predictiva de rutas y flota. El CMS sugiere cuándo abrir nuevas rutas."},
+    {prod:"cms",title:"Reportes ejecutivos con narrativa IA",desc:"Resúmenes del negocio en lenguaje natural generados automáticamente cada semana."},
+    {prod:"partner",title:"Wawa Leasing — portal del operador DSP",desc:"Partners invierten en flota propia bajo contrato Wawa."},
+    {prod:"partner",title:"Academia Wawa con paths personalizados por IA",desc:"Formación online para conductores adaptada por IA."},
+    {prod:"b2b",title:"People analytics y centro de beneficios corporativos",desc:"Estadísticas del personal, asignación de perks, formación del empleado."},
+    {prod:"b2b",title:"Cashback de asientos vacíos — rutas cerradas → compartidas",desc:"La IA identifica la oportunidad y la hace visible al cliente."},
+    {prod:"app",title:"Wawa App: compañero de servicios diarios",desc:"Wi-Fi, contenido con Cisneros Media, servicios a bordo, Perks y Wawa Pay activos."},
+    {prod:"app",title:"Perfil de viaje predictivo",desc:"La app predice el próximo viaje del Wawero antes de que lo busque."},
+  ]},
+  {year:"Q1–Q3 2027",label:"Escalar",color:"#7F77DD",
+   subtitle:"Los 5 productos estabilizados. Escalamos: nuevas verticales, IA en producción, expansión a nuevas ciudades.",
+   items:[
+    {prod:"cms",title:"Asignación automática de partners con IA",desc:"El motor asigna el partner óptimo sin intervención de CECON."},
+    {prod:"cms",title:"Alertas predictivas de retrasos",desc:"La IA detecta condiciones de riesgo antes del retraso."},
+    {prod:"cms",title:"Formulación automatizada de costos por duty",desc:"Core del negocio: cálculo automático del costo de cada duty."},
+    {prod:"partner",title:"Dashboard financiero con proyección IA",desc:"El partner ve cuánto generará el próximo mes."},
+    {prod:"partner",title:"Wawa Leasing — piloto DSP",desc:"3–5 operadores piloto con acceso al modelo de financiamiento."},
+    {prod:"b2b",title:"Creación de rutas asistida por IA",desc:"RRHH indica O&D. La IA sugiere el trazado óptimo."},
+    {prod:"b2b",title:"Centro de billing completo",desc:"Facturas, pagos, carga de saldo y contratación desde el portal."},
+    {prod:"app",title:"Notificaciones contextuales con IA",desc:"La IA decide qué notificación enviar y cuándo."},
+    {prod:"app",title:"Wawa Perks base — puntos y primeros beneficios",desc:"Puntos por viaje. Seguros y descuentos con marcas aliadas."},
+  ]},
+  {year:"Q3–Q4 2026",label:"Confianza y crecimiento",color:"#BA7517",
+   subtitle:"El PDI llega al 95%. Los clientes confían en la tecnología. La red abierta crece.",
+   items:[
+    {prod:"cms",title:"Scoring automático de partners y conductores",desc:"Con el módulo de incidencias activo, el Tier A/B/C se calcula de forma objetiva y continua."},
+    {prod:"cms",title:"Módulo de incidencias con clasificación IA",desc:"La IA clasifica y sugiere resolución de cada incidencia al registrarla."},
+    {prod:"partner",title:"Confirmación de disponibilidad de unidades por socios",desc:"Con el Portal Partner v1 activo, el socio confirma disponibilidad del día siguiente."},
+    {prod:"partner",title:"Wawa Impulso activo con elegibilidad automática",desc:"La IA calcula elegibilidad en tiempo real. El partner solicita el adelanto con 1 clic."},
+    {prod:"partner",title:"Validación y disputa de incidencias en portal",desc:"El partner acepta o disputa incidencias con evidencia. SLA de 48 horas."},
+    {prod:"b2b",title:"Reportería inteligente de movimientos (Vikua)",desc:"Dashboard de quién abordó, en qué ruta y con qué puntualidad."},
+    {prod:"b2b",title:"Portal B2B 2.0 — autogestión de empleados y rutas",desc:"Alta/baja de empleados y gestión autónoma de rutas sin CECON."},
+    {prod:"app",title:"Lista de espera y referidos para nuevas rutas",desc:"Con failed bookings activos, se habilita la lista de espera y Pool de demanda."},
+    {prod:"app",title:"Suscripciones y paquetes de viaje con IA",desc:"La IA sugiere el paquete óptimo según el patrón de uso."},
+    {prod:"app",title:"NPS inteligente y programa de referidos",desc:"La IA selecciona a los usuarios más satisfechos para pedir feedback."},
+    {prod:"driver",title:"Historial de servicios y evolución del score",desc:"El conductor ve su historial completo y evolución de su Tier."},
+  ]},
+  {year:"Q2 2026",label:"Estabilizar — fundamentos",color:"#E24B4A",
+   subtitle:"Estabilizamos la operación. Los 5 productos tienen sus funciones core. PDI crece hacia el 90%.",
+   items:[
+    {prod:"driver",title:"Trazabilidad GPS cada 10 segundos",stage:"val_dev",stageNote:"Validación op. (ya tenemos base) + Desarrollo (ajustes). Revisando envío de coordenadas en 2do plano.",desc:"Prerequisito del mapa en vivo CECON, mapa B2B y notificaciones al pasajero."},
+    {prod:"cms",title:"Consistencia de datos — fuente única de verdad",stage:"dev_val",stageNote:"Desarrollo + Validación. Escalando sobre base entregada de Driver/CMS actual.",desc:"Prerequisito de todo lo demás. Datos limpios transmitidos de forma idéntica a todos los productos. Incluye reestructuración de Puntos Wawa."},
+    {prod:"cms",title:"Mapa en vivo + alertas CECON",stage:"val_dev",stageNote:"Validación op. (ya tenemos base) + Desarrollo. Dependiente del ETA dinámico in progress.",desc:"Con Loconav activo, CECON visualiza las unidades con dispositivo GPS. Alertas cuando una unidad supera 10 min de retraso."},
+    {prod:"cms",title:"Restricción de apertura de duty por GPS",stage:"desarrollo",stageNote:"Desarrollo.",desc:"El duty solo se abre si el conductor está en radio de 2 km del origen."},
+    {prod:"cms",title:"Google Analytics en todos los productos",stage:"val_dev",stageNote:"Validación (Alberto ya integró GA4 a la Rider) + Desarrollo (integración con Vikua). Escalar luego.",desc:"GA4 ya disponible en Rider App. Este Q: validar lo capturado, integrar con Vikua y escalar a otros productos."},
+    {prod:"cms",title:"Incidencias fase 1 — registro desde CMS",stage:"dev_val",stageNote:"Desarrollo + Validación op. Épica pesada. Base obligatoria antes de escalar a Driver.",desc:"Catálogo estandarizado y registro formal desde CMS. La configuración debe estar sólida antes de habilitar en Driver App."},
+    {prod:"cms",title:"Loconav — Discovery + Desarrollo fase 1 en CMS",stage:"discovery",stageNote:"Discovery + Desarrollo (fase 1 en CMS). Flujo: Identificación partners/unidades → Ingesta tracking → Despliegue CMS → Exposición portal.",desc:"Marcar partners suscritos y unidades con dispositivo. Alimentar vehiclelocation con consulta a Loconav. Portal Partner en fase posterior."},
+    {prod:"cms",title:"Estandarización de costos por ciudad y servicio",stage:"desarrollo",stageNote:"Desarrollo. Base para facturación automatizada.",desc:"Estructura de costos parametrizable. Prerequisito para automatización de cálculo con incidencias."},
+    {prod:"driver",title:"Driver App core: activación, duty, navegación, boarding",stage:"val_dev",stageNote:"Validación op. (evaluando nuevos estatus y consistencia de datos) + Desarrollo (ajustes). Sin incidencias.",desc:"Flujo core sin incidencias: activación QR, selección de unidad, Loconav, lista de pasajeros y boarding."},
+    {prod:"driver",title:"Incidencias en Driver App",stage:"bloqueado",stageNote:"Bloqueado. Primero: incidencias en CMS fase 1. Luego validación op. → escalar a Driver.",desc:"Esperando que la épica de incidencias en CMS esté validada y estable."},
+    {prod:"driver",title:"Boarding por GPS y QR",stage:"validacion",stageNote:"Validación op. en producción controlada. Homologación boarding con ticket de abordaje in progress.",desc:"QR físico y fallback GPS en radio de 30m. Fase de prueba en ambiente productivo."},
+    {prod:"partner",title:"Portal Partner v1 — integración ODOO fase 1",stage:"desarrollo",stageNote:"Desarrollo. Integración ODOO fase 1 con proceso administrativo actual.",desc:"Fase 1: lo que arroja ODOO hoy. Facturas y pagos para el socio sin esperar la automatización completa."},
+    {prod:"b2b",title:"Mapa en vivo + ETA en Portal B2B",stage:"desarrollo",stageNote:"Desarrollo. Dependiente del ETA dinámico in progress.",desc:"Visualización básica de mapa puede avanzar sin ETA. La profundidad del ETA depende del vehiclelocation."},
+    {prod:"b2b",title:"Facturación B2B fase 1 — ODOO",stage:"desarrollo",stageNote:"Desarrollo + Integración ODOO fase 1 con proceso administrativo actual.",desc:"Fase 1: facturas desde ODOO con proceso actual. Prepago y bloqueo en fases posteriores."},
+    {prod:"b2b",title:"Customer Success Weekly Pulse",stage:"ideacion",stageNote:"Ideación. Definir con CS qué métricas incluye, con qué frecuencia y en qué formato.",desc:"Reporte semanal con métricas de la operación. Primer touchpoint de valor tecnológico con el cliente."},
+    {prod:"app",title:"ETA dinámico",stage:"val_dev",stageNote:"Desarrollo + Validación op. In progress.",desc:"Prerequisito de las notificaciones de viaje. No se habilitan notificaciones hasta que el ETA esté validado."},
+    {prod:"app",title:"Notificaciones de progreso del viaje",stage:"bloqueado",stageNote:"Bloqueado / Dependiente de ETA validado en producción.",desc:"Push: conductor, placa, ETA en tiempo real, alerta de retraso. Dependiente del ETA dinámico."},
+    {prod:"app",title:"Failed bookings + búsqueda abierta O&D",stage:"desarrollo",stageNote:"Desarrollo base requerido. Input para demanda real.",desc:"Motor de búsqueda O&D y captura de failed booking. Base para lista de espera y mapa de circuitos."},
+    {prod:"app",title:"Lista de espera y referidos para nuevas rutas",stage:"bloqueado",stageNote:"Ideación. Bloqueado por failed bookings + búsqueda abierta.",desc:"Se activa cuando la base de failed bookings y búsqueda abierta esté lista."},
+    {prod:"app",title:"Mapa de circuitos",stage:"bloqueado",stageNote:"Bloqueado. Dependiente de calidad de puntos geográficos (Puntos Wawa).",desc:"Sin resolver la reestructuración de Puntos Wawa, publicar el mapa genera confusión."},
+    {prod:"app",title:"Métodos de pago — Zigi",stage:"desarrollo",stageNote:"Desarrollo (integración con Zigi).",desc:"Habilitación de métodos de pago in-app via Zigi. Base para monetización de la red abierta."},
+    {prod:"app",title:"Páginas web corporativas por mercado",stage:"desarrollo",stageNote:"En desarrollo. Corre en paralelo.",desc:"Sitios para Venezuela, Colombia y Guatemala."},
+  ]},
+];
+
+var Q2_ITEMS = [
+  {prod:"driver",title:"Trazabilidad GPS cada 10 segundos",
+   phases:{
+     desarrollo:{detail:"Ajustes al envío de coordenadas en 2do plano. Optimización de frecuencia y estabilidad de transmisión del vehiclelocation.",depends:""},
+     validacion:{detail:"Ya existe una base funcional. Validar en condiciones reales: cobertura por país, estabilidad en background, consumo de batería aceptable.",depends:""},
+   },bloqueado:false,note:"Prerequisito del mapa en vivo CECON, mapa B2B y notificaciones al pasajero."},
+  {prod:"cms",title:"Consistencia de datos — fuente única de verdad",
+   phases:{
+     desarrollo:{detail:"Auditoría y limpieza de datos en CMS: duties, rutas, Puntos Wawa, unidades y conductores. Definición de la estructura canonical de datos.",depends:""},
+     validacion:{detail:"Validar que los datos del CMS sean idénticos a los que reciben Driver App, Portal Partner y Portal B2B.",depends:""},
+   },bloqueado:false,note:"Prerequisito de toda la trazabilidad. Sin esto, cualquier dato en otros productos es no confiable."},
+  {prod:"cms",title:"Mapa en vivo + alertas CECON",
+   phases:{
+     desarrollo:{detail:"Integración del mapa en vivo en CMS. Lógica de alertas cuando una unidad supera 10 min de retraso.",depends:"Loconav fase 1 + vehiclelocation estable"},
+     validacion:{detail:"Base parcial existente. Validar cobertura con unidades Loconav activas y timing de alertas.",depends:"ETA dinámico in progress"},
+   },bloqueado:false,note:"Cobertura parcial al inicio — crece con más partners adoptando Loconav."},
+  {prod:"cms",title:"Restricción de apertura de duty por GPS",
+   phases:{
+     desarrollo:{detail:"Validación GPS al momento de abrir el duty. Radio de 200m. Log de intentos fallidos. Override manual con justificación.",depends:"vehiclelocation estable"},
+   },bloqueado:false,note:"Impacto directo en PDI."},
+  {prod:"cms",title:"Google Analytics en todos los productos",
+   phases:{
+     desarrollo:{detail:"Integración con Vikua. Expansión a Portal B2B, CMS y Portal Partner según capacidad.",depends:""},
+     validacion:{detail:"GA4 ya integrado en Rider App por Alberto. Revisar lo captado, validar eventos clave y funnel de activación.",depends:""},
+   },bloqueado:false,note:"Ya disponible en Rider App. Escalar según prioridad."},
+  {prod:"cms",title:"Incidencias fase 1 — registro desde CMS",
+   phases:{
+     diseno:{detail:"Definición del catálogo: tipos, severidad, actor responsable, protocolo de resolución. Diseño del panel de gestión para CECON.",depends:""},
+     desarrollo:{detail:"Construcción del catálogo y módulo de registro en CMS. Épica pesada.",depends:"Consistencia de datos"},
+     validacion:{detail:"Validar que CECON puede registrar incidencias, asociarlas al duty y que el log queda disponible.",depends:""},
+   },bloqueado:false,note:"Base obligatoria antes de habilitar incidencias en Driver App u otros canales."},
+  {prod:"cms",title:"Loconav — Discovery + Desarrollo fase 1",
+   phases:{
+     ideacion:{detail:"Discovery: mapear API de Loconav, entender el modelo de datos de tracking, definir el flujo de identificación de partners y unidades.",depends:""},
+     diseno:{detail:"Diseño del flujo completo: Identificación partners/unidades → Ingesta tracking → Despliegue CMS → Exposición portal.",depends:""},
+     desarrollo:{detail:"Fase 1 en CMS: marcar partners suscritos, marcar unidades con dispositivo, alimentar vehiclelocation con consulta a la API de Loconav.",depends:"API Loconav + alineación Dev"},
+   },bloqueado:false,note:"Exposición en Portal Partner es fase 2."},
+  {prod:"cms",title:"Estandarización de costos por ciudad y servicio",
+   phases:{
+     diseno:{detail:"Definición de la estructura de costos: variables, fórmulas y parámetros configurables por ciudad.",depends:""},
+     desarrollo:{detail:"Construcción del módulo de costos parametrizable. Tropicalizaciones automáticas por mercado.",depends:"Consistencia de datos"},
+   },bloqueado:false,note:"Prerequisito de la facturación automatizada."},
+  {prod:"driver",title:"Driver App core: activación, duty, navegación, boarding",
+   phases:{
+     desarrollo:{detail:"Ajustes al flujo core: nuevos estatus de duty, correcciones de UX en navegación (Loconav), mejoras en confirmación de boarding.",depends:"Consistencia de datos + Loconav fase 1"},
+     validacion:{detail:"Evaluando nuevos estatus y validaciones de consistencia de datos operacionales con la versión actual. Sin incidencias este Q.",depends:""},
+   },bloqueado:false,note:"Incidencias en Driver App bloqueadas hasta que incidencias en CMS estén validadas."},
+  {prod:"driver",title:"Incidencias en Driver App",
+   phases:{},bloqueado:true,
+   blockedReason:"Bloqueado / Postergado. La configuración de incidencias en CMS fase 1 debe estar validada primero. Flujo: CMS validado → habilitar en Driver App → escalar a otros medios.",
+   note:"La estructura ya contempla habilitar incidencias en Driver."},
+  {prod:"driver",title:"Boarding por GPS y QR",
+   phases:{
+     validacion:{detail:"Fase de prueba en ambiente productivo (producción controlada) luego de homologación del boarding con ticket de abordaje, in progress.",depends:"Homologación boarding con ticket de abordaje"},
+   },bloqueado:false,note:"In progress. Validar cobertura QR y fallback GPS en radio 30m."},
+  {prod:"partner",title:"Portal Partner v1 — integración ODOO fase 1",
+   phases:{
+     diseno:{detail:"Definición de pantallas y flujos del portal v1: duties asignados, facturas ODOO, pagos recibidos y pendientes.",depends:""},
+     desarrollo:{detail:"Integración con ODOO fase 1: exponer lo que arroja ODOO con el proceso manual actual.",depends:"Consistencia de datos + ODOO"},
+   },bloqueado:false,note:"La automatización de cálculo con incidencias entra cuando estén listos los costos estandarizados."},
+  {prod:"b2b",title:"Mapa en vivo + ETA en Portal B2B",
+   phases:{
+     desarrollo:{detail:"Integración del mapa en vivo con vehiclelocation. La profundidad del ETA depende del ETA dinámico in progress.",depends:"vehiclelocation + ETA dinámico in progress"},
+   },bloqueado:false,note:"La visualización básica puede avanzar sin ETA."},
+  {prod:"b2b",title:"Facturación B2B fase 1 — ODOO",
+   phases:{
+     diseno:{detail:"Definición de la sección de billing: qué datos expone ODOO, formato de factura, filtros y descarga PDF.",depends:""},
+     desarrollo:{detail:"Integración ODOO fase 1 con proceso actual. Prepago y bloqueo en fases posteriores.",depends:"Consistencia de datos + ODOO"},
+   },bloqueado:false,note:"Fase 1 expone lo que hay en ODOO hoy."},
+  {prod:"b2b",title:"Customer Success Weekly Pulse",
+   phases:{
+     ideacion:{detail:"Definir con CS qué métricas incluye, con qué frecuencia y en qué formato. Qué acción esperamos que tome RRHH al recibirlo.",depends:""},
+     diseno:{detail:"Diseño del template: estructura visual, datos por sección, tono de la narrativa y call to action.",depends:""},
+   },bloqueado:false,note:"Este Q: ideación y diseño. El desarrollo entra cuando estén definidos y aprobados con CS."},
+  {prod:"app",title:"ETA dinámico",
+   phases:{
+     desarrollo:{detail:"Modelo de cálculo de ETA basado en vehiclelocation en tiempo real + datos históricos. In progress.",depends:"vehiclelocation estable + marcado de paradas completadas"},
+     validacion:{detail:"Validar precisión del ETA en condiciones reales. Umbral de aceptación antes de exponer al pasajero.",depends:""},
+   },bloqueado:false,note:"Prerequisito de las notificaciones. No se habilitan hasta que el ETA esté validado."},
+  {prod:"app",title:"Notificaciones de progreso del viaje",
+   phases:{},bloqueado:true,
+   blockedReason:"Bloqueado / Dependiente de ETA validado en producción. Una vez el ETA sea confiable se habilitan las notificaciones push.",
+   note:""},
+  {prod:"app",title:"Failed bookings + búsqueda abierta O&D",
+   phases:{
+     ideacion:{detail:"Definir qué datos capturar del failed booking y cómo exponer los resultados cuando no hay ruta disponible.",depends:""},
+     diseno:{detail:"Diseño del flujo de búsqueda abierta y la pantalla de no hay ruta disponible.",depends:""},
+     desarrollo:{detail:"Construcción del motor de búsqueda O&D y del evento de failed booking.",depends:"Calidad de datos de circuitos en CMS"},
+   },bloqueado:false,note:"Base para lista de espera y mapa de circuitos."},
+  {prod:"app",title:"Lista de espera y referidos para nuevas rutas",
+   phases:{
+     ideacion:{detail:"Diseño del mecanismo: cómo funciona la lista de espera, cómo se invita a compañeros y qué trigger activa la creación de una ruta.",depends:""},
+   },bloqueado:true,
+   blockedReason:"Bloqueado por failed bookings + búsqueda abierta. La ideación puede avanzar en paralelo.",
+   note:"La ideación puede avanzar mientras se desarrolla la base de failed bookings."},
+  {prod:"app",title:"Mapa de circuitos",
+   phases:{},bloqueado:true,
+   blockedReason:"Bloqueado. Dependiente de la calidad de los puntos geográficos (Puntos Wawa). Prerequisito: reestructuración de Puntos Wawa en CMS.",
+   note:""},
+  {prod:"app",title:"Métodos de pago — Zigi",
+   phases:{
+     diseno:{detail:"Definición del flujo de pago in-app con Zigi: métodos por país, checkout, historial y manejo de errores.",depends:""},
+     desarrollo:{detail:"Integración con Zigi: tarjeta, transferencia y pago móvil por país.",depends:"API Zigi"},
+   },bloqueado:false,note:"En desarrollo. Base para monetización de la red abierta."},
+  {prod:"app",title:"Páginas web corporativas por mercado",
+   phases:{
+     desarrollo:{detail:"Sitios para Venezuela, Colombia y Guatemala. Corre en paralelo.",depends:""},
+   },bloqueado:false,note:"No depende de otros items de este Q."},
+];
+
+function phaseLabel(ph){
+  var m={
+    CP:{lbl:"Q2 2026",c:"#E24B4A",bg:"#FCEBEB"},
+    MP:{lbl:"Q3-Q4 2026",c:"#BA7517",bg:"#FAEEDA"},
+    LP:{lbl:"2027",c:"#7F77DD",bg:"#EEEDFE"}
+  };
+  return m[ph]||m.MP;
+}
+
+function toggleCard(id){OC[id]=!OC[id];renderMain();}
+
+function card(it,p,c){
+  var ph=phaseLabel(it.phase);
+  var open=OC[it.id];
+  return "<div class='feat-card"+(open?" open":"")+"' onclick=\"toggleCard('"+it.id+"')\">"
+    +"<div class='feat-card-top'>"
+    +"<div class='feat-card-title'>"+it.title+"</div>"
+    +(it.ai?"<span class='ai-badge'>IA</span>":"")
+    +"</div>"
+    +"<span class='badge' style='background:"+ph.bg+";color:"+ph.c+"'>"+ph.lbl+"</span>"
+    +"<div class='feat-card-desc'>"+it.desc+"</div>"
+    +"</div>";
+}
+
+function renderVision(){
+  var total=0,ai=0;
+  Object.values(VISION).forEach(function(v){v.groups.forEach(function(g){g.features.forEach(function(f){total++;if(f.ai)ai++;});});});
+  return "<div class='vision-hero'>"
+    +"<h1>Wawa 2027: La plataforma de beneficios corporativos y movilidad con IA más avanzada de LATAM</h1>"
+    +"<p>Cada colaborador viaja con certeza total. Cada empresa gestiona su movilidad de forma autónoma. Cada socio opera como un empresario. Y cada decisión operativa está respaldada por datos e inteligencia artificial que aprende y mejora cada día.</p>"
+    +"<div class='vision-metrics'>"
+    +"<div class='vm'><div class='vm-val'>$3M+</div><div class='vm-lbl'>MRR objetivo 2027</div></div>"
+    +"<div class='vm'><div class='vm-val'>98%+</div><div class='vm-lbl'>PDI sostenido</div></div>"
+    +"<div class='vm'><div class='vm-val'>"+total+"</div><div class='vm-lbl'>Features en visión</div></div>"
+    +"<div class='vm'><div class='vm-val'>"+ai+"</div><div class='vm-lbl'>Features con IA</div></div>"
+    +"</div></div>"
+    +"<div class='card'><div style='font-size:15px;font-weight:600;margin-bottom:12px'>Los 5 productos en 2027</div>"
+    +"<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px'>"
+    +Object.entries(VISION).map(function(e){
+      var k=e[0],v=e[1],cnt=0,aiCnt=0;
+      v.groups.forEach(function(g){g.features.forEach(function(f){cnt++;if(f.ai)aiCnt++;});});
+      return "<div style='border:1px solid var(--brd2);border-radius:var(--r);padding:14px 16px;border-top:3px solid "+v.color+"'>"
+        +"<div style='font-size:12px;font-weight:700;color:"+v.color+";margin-bottom:4px'>"+PRODS[k].label+"</div>"
+        +"<div style='font-size:12px;font-weight:600;margin-bottom:5px'>"+v.tagline+"</div>"
+        +"<div style='display:flex;gap:5px'>"
+        +"<span class='badge' style='background:"+v.color+"18;color:"+v.color+"'>"+cnt+" features</span>"
+        +"<span class='badge' style='background:var(--purple-l);color:var(--purple-d)'>"+aiCnt+" con IA</span>"
+        +"</div></div>";
+    }).join("")+"</div></div>";
+}
+
+function renderProduct(key){
+  var v=VISION[key];
+  if(!v)return"";
+  return "<div class='prod-header' style='background:"+v.bg+";border-color:"+v.color+"20'>"
+    +"<div style='font-size:22px;font-weight:700;color:"+v.dark+";margin-bottom:6px'>"+v.tagline+"</div>"
+    +"<div style='font-size:14px;color:"+v.dark+";opacity:.8;line-height:1.6'>"+v.sub+"</div>"
+    +"</div>"
+    +v.groups.map(function(g){
+      return "<div class='feat-group'>"
+        +"<div class='feat-group-title' style='color:"+v.color+"'><span>"+g.icon+"</span>"+g.title+"</div>"
+        +"<div class='feat-grid'>"+g.features.map(function(f){return card(f,PRODS[key],v.color);}).join("")+"</div>"
+        +"</div>";
+    }).join("");
+}
+
+function renderAI(){
+  var aiFeats=[];
+  Object.entries(VISION).forEach(function(e){e[1].groups.forEach(function(g){g.features.forEach(function(f){if(f.ai)aiFeats.push({f:f,prod:e[0]});});});});
+  var byPhase={CP:[],MP:[],LP:[]};
+  aiFeats.forEach(function(x){if(byPhase[x.f.phase])byPhase[x.f.phase].push(x);});
+  var pillars=AI_PILLARS.map(function(p){
+    return "<div style='border:1px solid var(--brd2);border-radius:var(--r);padding:14px 16px;border-top:3px solid "+p.color+"'>"
+      +"<div style='font-size:13px;font-weight:700;color:"+p.color+";margin-bottom:5px'>"+p.title+"</div>"
+      +"<div style='font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px'>"+p.desc+"</div>"
+      +p.use_cases.map(function(c){return "<div style='font-size:12px;color:var(--text2);padding:4px 0;border-bottom:1px solid var(--brd2);display:flex;gap:7px'><div style='width:4px;height:4px;border-radius:50%;background:"+p.color+";flex-shrink:0;margin-top:7px'></div><span>"+c+"</span></div>";}).join("")
+      +"</div>";
+  }).join("");
+  var timeline=Object.entries(byPhase).map(function(e){
+    var ph=e[0],items=e[1],pl=phaseLabel(ph);
+    return "<div style='position:relative;margin-bottom:24px;padding-left:32px'>"
+      +"<div style='position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:"+pl.c+";display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff'>"+ph+"</div>"
+      +"<div style='font-size:16px;font-weight:700;color:"+pl.c+";margin-bottom:10px'>"+pl.lbl+"</div>"
+      +"<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px'>"
+      +items.map(function(x){
+        var p=PRODS[x.prod]||{label:x.prod,color:"#888"};
+        return "<div style='background:var(--card);border:1px solid var(--brd2);border-radius:var(--r);padding:10px 12px'>"
+          +"<div style='font-size:10px;font-weight:700;color:"+p.color+";text-transform:uppercase;margin-bottom:4px'>"+p.label+"</div>"
+          +"<div style='font-size:12px;font-weight:600;color:var(--text)'>"+x.f.title+"</div>"
+          +"<div style='font-size:11px;color:var(--text2);margin-top:3px'>"+x.f.desc+"</div>"
+          +"</div>";
+      }).join("")+"</div></div>";
+  }).join("");
+  return "<div class='ai-section'>"
+    +"<div style='font-size:15px;font-weight:600;color:var(--purple-d);margin-bottom:4px'>Estrategia de Inteligencia Artificial — Wawa 2027</div>"
+    +"<div style='font-size:13px;color:var(--purple-d);opacity:.8;margin-bottom:14px'>La IA en Wawa no es una feature aislada. Es una capa transversal que atraviesa los 5 productos. El prerequisito es construir primero la base de datos limpios y el histórico de operación manual.</div>"
+    +"<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px'>"+pillars+"</div>"
+    +"</div>"
+    +"<div class='card'><div style='font-size:15px;font-weight:600;margin-bottom:4px'>Roadmap de features con IA</div>"
+    +"<div style='font-size:13px;color:var(--text2);margin-bottom:16px'>"+aiFeats.length+" features impulsados por IA en los 5 productos.</div>"
+    +"<div style='position:relative;padding-left:32px'>"
+    +"<div style='position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--brd2)'></div>"
+    +timeline+"</div></div>";
+}
+
+function renderRoadmap(){
+  var stages={
+    val_dev:    {label:"Validación + Desarrollo", color:"#1D9E75", bg:"rgba(29,158,117,0.10)"},
+    dev_val:    {label:"Desarrollo + Validación", color:"#BA7517", bg:"rgba(186,117,23,0.10)"},
+    validacion: {label:"Validación op.",          color:"#1D9E75", bg:"rgba(29,158,117,0.10)"},
+    desarrollo: {label:"Desarrollo",              color:"#BA7517", bg:"rgba(186,117,23,0.10)"},
+    ideacion:   {label:"Ideación",                color:"#7F77DD", bg:"rgba(127,119,221,0.10)"},
+    bloqueado:  {label:"Bloqueado",               color:"#E24B4A", bg:"rgba(226,75,74,0.10)"},
+    discovery:  {label:"Discovery + Dev",         color:"#378ADD", bg:"rgba(55,138,221,0.10)"},
+  };
+  var legend="<div style='display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 16px;background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:10px;margin-bottom:20px'>"
+    +"<span style='font-size:11px;font-weight:600;color:#9c9a92;margin-right:2px'>Fase del feature:</span>"
+    +Object.values(stages).filter(function(s,i,a){return a.findIndex(function(x){return x.label===s.label;})===i;}).map(function(s){
+      return "<div style='display:flex;align-items:center;gap:5px;font-size:12px;color:#5f5e5a'>"
+        +"<div style='width:12px;height:12px;border-radius:3px;background:"+s.color+"'></div>"+s.label+"</div>";
+    }).join("")+"</div>";
+
+  var tlHTML=ROADMAP.map(function(r){
+    var cardsHTML=r.items.map(function(it){
+      var prod=PRODS[it.prod]||{label:it.prod,color:"#888"};
+      var st=it.stage?stages[it.stage]:null;
+      var bc=st?st.color:"rgba(0,0,0,0.15)";
+      var bg=st?st.bg:"#ffffff";
+      return "<div style='background:"+bg+";border-left:4px solid "+bc+";border-top:1px solid rgba(0,0,0,0.06);border-right:1px solid rgba(0,0,0,0.06);border-bottom:1px solid rgba(0,0,0,0.06);border-radius:0 8px 8px 0;padding:12px 14px;'>"
+        +"<div style='display:flex;align-items:center;gap:6px;margin-bottom:5px'>"
+        +"<span style='font-size:10px;font-weight:700;color:"+prod.color+";text-transform:uppercase;letter-spacing:.04em'>"+prod.label+"</span>"
+        +(st?"<span style='font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:"+bc+";color:#fff'>"+st.label+"</span>":"")
+        +"</div>"
+        +"<div style='font-size:13px;font-weight:600;color:#1c1c1a;margin-bottom:3px;line-height:1.4'>"+it.title+"</div>"
+        +(it.stageNote?"<div style='font-size:11px;color:#9c9a92;margin-bottom:3px;font-style:italic;line-height:1.4'>"+it.stageNote+"</div>":"")
+        +"<div style='font-size:12px;color:#5f5e5a;line-height:1.5'>"+it.desc+"</div>"
+        +"</div>";
+    }).join("");
+    return "<div style='position:relative;margin-bottom:28px;padding-left:32px'>"
+      +"<div style='position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:50%;background:"+r.color+";display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff'>▶</div>"
+      +"<div style='font-size:18px;font-weight:700;color:"+r.color+";margin-bottom:4px'>"+r.year+" — "+r.label+"</div>"
+      +"<div style='font-size:13px;color:#5f5e5a;margin-bottom:12px'>"+r.subtitle+"</div>"
+      +"<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px'>"+cardsHTML+"</div>"
+      +"</div>";
+  }).join("");
+
+  return "<div class='card' style='margin-bottom:16px'>"
+    +"<div style='font-size:15px;font-weight:600;margin-bottom:6px'>Roadmap inverso — del futuro al presente</div>"
+    +"<div style='font-size:13px;color:var(--text2);line-height:1.7'>Construimos el roadmap desde el estado objetivo (2027) hacia atrás. Cada fase es una condición habilitante de la siguiente. En Q2 2026, los items muestran su fase de desarrollo actual.</div></div>"
+    +legend
+    +"<div style='position:relative;padding-left:0'>"
+    +"<div style='position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:rgba(0,0,0,0.07)'></div>"
+    +tlHTML+"</div>";
+}
+
+function renderQ2Gantt(){
+  var PC={cms:"#7F77DD",driver:"#D85A30",partner:"#D85A30",b2b:"#1D9E75",app:"#BA7517"};
+  var PL={cms:"CMS",driver:"Driver App",partner:"Portal Partner",b2b:"Portal B2B",app:"Wawa App"};
+
+  // Sprints: S1=Apr, S2=May, S3=Jun, S4=Jul (4 sprints of ~3 weeks each across Q2)
+  var SPRINTS=[
+    {id:"s1",label:"Sprint 1",sub:"Abr sem 1-2",start:0,end:1},
+    {id:"s2",label:"Sprint 2",sub:"Abr sem 3 – May sem 1",start:1,end:2},
+    {id:"s3",label:"Sprint 3",sub:"May sem 2-3",start:2,end:3},
+    {id:"s4",label:"Sprint 4",sub:"Jun sem 1-2",start:3,end:4},
+    {id:"s5",label:"Sprint 5",sub:"Jun sem 3 – Jul sem 1",start:4,end:5},
+    {id:"s6",label:"Sprint 6",sub:"Jul sem 2-3",start:5,end:6},
+  ];
+  var TOTAL=6;
+
+  // phase colors
+  var PH_COLORS={
+    ideacion:"#7F77DD",diseno:"#378ADD",desarrollo:"#BA7517",validacion:"#1D9E75",bloqueado:"#E24B4A"
+  };
+  var PH_LABELS={
+    ideacion:"Ideación",diseno:"Diseño",desarrollo:"Desarrollo",validacion:"Validación op.",bloqueado:"Bloqueado"
+  };
+
+  // Each item: sprints per phase [start, end] (0-indexed, end exclusive)
+  // Dependencies: array of item ids that must finish before this starts
+  var GANTT=[
+    // ── CMS ──────────────────────────────────────────────────────────────────
+    {id:"g_dataquality",prod:"cms",title:"Consistencia de datos",
+     bars:[{ph:"desarrollo",s:0,e:3},{ph:"validacion",s:3,e:5}],
+     deps:[],
+     note:"Prerequisito de todo lo demás"},
+    {id:"g_costs",prod:"cms",title:"Estandarización de costos",
+     bars:[{ph:"diseno",s:0,e:1},{ph:"desarrollo",s:1,e:4}],
+     deps:["g_dataquality"],
+     note:"Prerequisito de facturación"},
+    {id:"g_loconav",prod:"cms",title:"Loconav — Discovery + fase 1",
+     bars:[{ph:"ideacion",s:0,e:1},{ph:"diseno",s:1,e:2},{ph:"desarrollo",s:2,e:5}],
+     deps:["g_dataquality"],
+     note:"Fase 2 en Portal Partner"},
+    {id:"g_gps_duty",prod:"cms",title:"Restricción apertura duty GPS",
+     bars:[{ph:"desarrollo",s:2,e:4},{ph:"validacion",s:4,e:5}],
+     deps:["g_dataquality","g_loconav"],
+     note:"Impacto directo en PDI"},
+    {id:"g_incidents_cms",prod:"cms",title:"Incidencias fase 1 — CMS",
+     bars:[{ph:"diseno",s:1,e:2},{ph:"desarrollo",s:2,e:5},{ph:"validacion",s:5,e:6}],
+     deps:["g_dataquality"],
+     note:"Épica pesada — base para Driver"},
+    {id:"g_ga",prod:"cms",title:"Google Analytics",
+     bars:[{ph:"validacion",s:0,e:2},{ph:"desarrollo",s:2,e:4}],
+     deps:[],
+     note:"GA4 ya en Rider — escalar a otros"},
+    {id:"g_map_cecon",prod:"cms",title:"Mapa en vivo + alertas CECON",
+     bars:[{ph:"desarrollo",s:3,e:5},{ph:"validacion",s:5,e:6}],
+     deps:["g_loconav","g_dataquality"],
+     note:"Dependiente ETA dinámico"},
+
+    // ── DRIVER ───────────────────────────────────────────────────────────────
+    {id:"g_gps_tracking",prod:"driver",title:"Trazabilidad GPS cada 10s",
+     bars:[{ph:"desarrollo",s:0,e:2},{ph:"validacion",s:2,e:5}],
+     deps:[],
+     note:"Base de trazabilidad — prerequisito mapa"},
+    {id:"g_driver_core",prod:"driver",title:"Driver App core (sin incidencias)",
+     bars:[{ph:"validacion",s:0,e:2},{ph:"desarrollo",s:2,e:4},{ph:"validacion",s:4,e:6}],
+     deps:["g_dataquality","g_loconav"],
+     note:"Evaluando nuevos estatus"},
+    {id:"g_boarding",prod:"driver",title:"Boarding GPS + QR",
+     bars:[{ph:"validacion",s:1,e:4}],
+     deps:["g_gps_tracking"],
+     note:"Producción controlada — homologación in progress"},
+    {id:"g_incidents_driver",prod:"driver",title:"Incidencias Driver App",
+     bars:[{ph:"bloqueado",s:0,e:6}],
+     deps:["g_incidents_cms"],
+     note:"Bloqueado hasta que CMS esté validado"},
+
+    // ── PARTNER ──────────────────────────────────────────────────────────────
+    {id:"g_partner_v1",prod:"partner",title:"Portal Partner v1 — ODOO fase 1",
+     bars:[{ph:"diseno",s:1,e:2},{ph:"desarrollo",s:2,e:5}],
+     deps:["g_dataquality","g_costs"],
+     note:"Facturas ODOO con proceso actual"},
+
+    // ── B2B ──────────────────────────────────────────────────────────────────
+    {id:"g_b2b_map",prod:"b2b",title:"Mapa en vivo + ETA Portal B2B",
+     bars:[{ph:"desarrollo",s:3,e:6}],
+     deps:["g_gps_tracking","g_loconav"],
+     note:"Dependiente ETA dinámico"},
+    {id:"g_b2b_billing",prod:"b2b",title:"Facturación B2B — ODOO fase 1",
+     bars:[{ph:"diseno",s:1,e:2},{ph:"desarrollo",s:2,e:5}],
+     deps:["g_dataquality","g_costs"],
+     note:"Fase 1 con proceso actual"},
+    {id:"g_cs_pulse",prod:"b2b",title:"CS Weekly Pulse",
+     bars:[{ph:"ideacion",s:0,e:2},{ph:"diseno",s:2,e:4}],
+     deps:[],
+     note:"Ideación y diseño este Q"},
+
+    // ── APP ──────────────────────────────────────────────────────────────────
+    {id:"g_eta",prod:"app",title:"ETA dinámico",
+     bars:[{ph:"desarrollo",s:0,e:3},{ph:"validacion",s:3,e:6}],
+     deps:["g_gps_tracking"],
+     note:"In progress — prerequisito de notificaciones"},
+    {id:"g_notifs",prod:"app",title:"Notificaciones de viaje",
+     bars:[{ph:"bloqueado",s:0,e:6}],
+     deps:["g_eta"],
+     note:"Bloqueado hasta que ETA esté validado"},
+    {id:"g_failed",prod:"app",title:"Failed bookings + búsqueda O&D",
+     bars:[{ph:"ideacion",s:0,e:1},{ph:"diseno",s:1,e:2},{ph:"desarrollo",s:2,e:5}],
+     deps:[],
+     note:"Base para lista de espera y mapa"},
+    {id:"g_waitlist",prod:"app",title:"Lista de espera y referidos",
+     bars:[{ph:"ideacion",s:0,e:3},{ph:"bloqueado",s:3,e:6}],
+     deps:["g_failed"],
+     note:"Ideación paralela — dev bloqueado por failed bookings"},
+    {id:"g_mapcircuits",prod:"app",title:"Mapa de circuitos",
+     bars:[{ph:"bloqueado",s:0,e:6}],
+     deps:["g_dataquality"],
+     note:"Bloqueado — calidad Puntos Wawa"},
+    {id:"g_payments",prod:"app",title:"Métodos de pago — Zigi",
+     bars:[{ph:"diseno",s:0,e:1},{ph:"desarrollo",s:1,e:5}],
+     deps:[],
+     note:"En desarrollo"},
+    {id:"g_web",prod:"app",title:"Páginas web corporativas",
+     bars:[{ph:"desarrollo",s:0,e:4}],
+     deps:[],
+     note:"Corre en paralelo"},
+  ];
+
+  var legend="<div style='display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 14px;background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:8px;margin-bottom:16px'>"
+    +"<span style='font-size:11px;font-weight:600;color:#9c9a92'>Fases:</span>"
+    +Object.entries(PH_COLORS).map(function(e){
+      return "<div style='display:flex;align-items:center;gap:5px;font-size:12px;color:#5f5e5a'>"
+        +"<div style='width:12px;height:8px;border-radius:2px;background:"+e[1]+"'></div>"
+        +PH_LABELS[e[0]]+"</div>";
+    }).join("")
+    +"<span style='font-size:11px;color:#9c9a92;margin-left:6px'>→ = dependencia</span>"
+    +"</div>";
+
+  var ROW_H=38;
+  var LABEL_W=180;
+  var BAR_AREA=600;
+  var SPRINT_W=BAR_AREA/TOTAL;
+  var PAD_V=6;
+  var BAR_H=ROW_H-PAD_V*2;
+  var HEADER_H=40;
+  var totalH=HEADER_H+GANTT.length*ROW_H+20;
+
+  // build id→index map
+  var idxMap={};
+  GANTT.forEach(function(g,i){idxMap[g.id]=i;});
+
+  // SVG header
+  var svg="<svg width='100%' viewBox='0 0 "+(LABEL_W+BAR_AREA+20)+" "+totalH+"' xmlns='http://www.w3.org/2000/svg' style='font-family:-apple-system,BlinkMacSystemFont,sans-serif'>";
+
+  // bg
+  svg+="<rect x='0' y='0' width='"+(LABEL_W+BAR_AREA+20)+"' height='"+totalH+"' fill='#f7f6f3' rx='8'/>";
+
+  // sprint columns header + alternating bg
+  SPRINTS.forEach(function(sp,si){
+    var x=LABEL_W+si*SPRINT_W;
+    var colBg=si%2===0?"rgba(0,0,0,0.02)":"rgba(0,0,0,0)";
+    svg+="<rect x='"+x+"' y='"+HEADER_H+"' width='"+SPRINT_W+"' height='"+(totalH-HEADER_H)+"' fill='"+colBg+"'/>";
+    // header cell
+    svg+="<rect x='"+x+"' y='0' width='"+SPRINT_W+"' height='"+HEADER_H+"' fill='"+( si%2===0?"#EEEDFE":"#E1F5EE" )+"'/>";
+    svg+="<text x='"+(x+SPRINT_W/2)+"' y='16' text-anchor='middle' font-size='11' font-weight='700' fill='#3C3489'>"+sp.label+"</text>";
+    svg+="<text x='"+(x+SPRINT_W/2)+"' y='29' text-anchor='middle' font-size='9' fill='#888780'>"+sp.sub+"</text>";
+  });
+
+  // vertical grid lines
+  for(var si=0;si<=TOTAL;si++){
+    var gx=LABEL_W+si*SPRINT_W;
+    svg+="<line x1='"+gx+"' y1='0' x2='"+gx+"' y2='"+totalH+"' stroke='rgba(0,0,0,0.07)' stroke-width='1'/>";
+  }
+
+  // label column header
+  svg+="<rect x='0' y='0' width='"+LABEL_W+"' height='"+HEADER_H+"' fill='#EEEDFE'/>";
+  svg+="<text x='10' y='24' font-size='11' font-weight='700' fill='#3C3489'>Feature / Producto</text>";
+
+  // dependency arrows
+  GANTT.forEach(function(g,ri){
+    g.deps.forEach(function(depId){
+      var di=idxMap[depId];
+      if(di===undefined)return;
+      var depItem=GANTT[di];
+      // find end x of dep last bar
+      var depLastBar=depItem.bars[depItem.bars.length-1];
+      var depEndX=LABEL_W+depLastBar.e*SPRINT_W;
+      var depY=HEADER_H+di*ROW_H+ROW_H/2;
+      // find start x of this item first bar
+      var thisFirstBar=g.bars[0];
+      var thisStartX=LABEL_W+thisFirstBar.s*SPRINT_W+2;
+      var thisY=HEADER_H+ri*ROW_H+ROW_H/2;
+      // draw elbow arrow
+      svg+="<path d='M "+depEndX+" "+depY+" L "+(depEndX+8)+" "+depY+" L "+(depEndX+8)+" "+thisY+" L "+(thisStartX-4)+" "+thisY+"' fill='none' stroke='rgba(0,0,0,0.20)' stroke-width='1' stroke-dasharray='3 2'/>";
+      svg+="<polygon points='"+(thisStartX-4)+","+(thisY-3)+" "+(thisStartX-4)+","+(thisY+3)+" "+thisStartX+","+thisY+"' fill='rgba(0,0,0,0.25)'/>";
+    });
+  });
+
+  // rows
+  GANTT.forEach(function(g,ri){
+    var ry=HEADER_H+ri*ROW_H;
+    var pc=PC[g.prod]||"#888";
+    var pl=PL[g.prod]||g.prod;
+    // row separator
+    svg+="<line x1='0' y1='"+(ry+ROW_H)+"' x2='"+(LABEL_W+BAR_AREA+20)+"' y2='"+(ry+ROW_H)+"' stroke='rgba(0,0,0,0.05)' stroke-width='1'/>";
+    // label bg
+    svg+="<rect x='0' y='"+ry+"' width='"+LABEL_W+"' height='"+ROW_H+"' fill='rgba(255,255,255,0.6)'/>";
+    // prod dot
+    svg+="<rect x='6' y='"+(ry+ROW_H/2-5)+"' width='4' height='10' rx='2' fill='"+pc+"'/>";
+    // prod label
+    svg+="<text x='14' y='"+(ry+13)+"' font-size='9' font-weight='700' fill='"+pc+"' text-transform='uppercase'>"+pl.toUpperCase()+"</text>";
+    // feature title (truncate)
+    var titleStr=g.title.length>26?g.title.substring(0,24)+"…":g.title;
+    svg+="<text x='14' y='"+(ry+26)+"' font-size='11' font-weight='500' fill='#1c1c1a'>"+titleStr+"</text>";
+
+    // bars
+    g.bars.forEach(function(bar){
+      var bx=LABEL_W+bar.s*SPRINT_W+3;
+      var bw=(bar.e-bar.s)*SPRINT_W-6;
+      var by=ry+PAD_V;
+      var bc=PH_COLORS[bar.ph]||"#888";
+      var alpha=bar.ph==="bloqueado"?"0.35":"0.85";
+      // bar fill
+      svg+="<rect x='"+bx+"' y='"+by+"' width='"+bw+"' height='"+BAR_H+"' rx='4' fill='"+bc+"' opacity='"+alpha+"'/>";
+      // bar label if wide enough
+      if(bw>44){
+        var phLbl=PH_LABELS[bar.ph]||bar.ph;
+        var shortLbl=phLbl.length>10?phLbl.substring(0,9)+"…":phLbl;
+        svg+="<text x='"+(bx+bw/2)+"' y='"+(by+BAR_H/2+4)+"' text-anchor='middle' font-size='9' font-weight='600' fill='#fff'>"+shortLbl+"</text>";
+      }
+    });
+  });
+
+  // label column right border
+  svg+="<line x1='"+LABEL_W+"' y1='0' x2='"+LABEL_W+"' y2='"+totalH+"' stroke='rgba(0,0,0,0.10)' stroke-width='1'/>";
+
+  svg+="</svg>";
+
+  return "<div class='card' style='margin-bottom:16px'>"
+    +"<div style='font-size:15px;font-weight:600;margin-bottom:4px'>Q2 2026 — Diagrama Gantt por sprints</div>"
+    +"<div style='font-size:13px;color:var(--text2);line-height:1.6'>Cada feature muestra sus fases distribuidas en 6 sprints del trimestre. Las flechas punteadas indican prelaciones (dependencias). Haz scroll horizontal si es necesario.</div>"
+    +"</div>"
+    +legend
+    +"<div style='overflow-x:auto;background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:10px;padding:12px'>"
+    +svg
+    +"</div>";
+}
+
+function renderQ2Detail(){
+  var PC={cms:"#7F77DD",driver:"#D85A30",partner:"#D85A30",b2b:"#1D9E75",app:"#BA7517"};
+  var PL={cms:"CMS",driver:"Driver App",partner:"Portal Partner",b2b:"Portal B2B",app:"Wawa App"};
+  var phaseDefs=[
+    {key:"ideacion",  label:"Ideación",      color:"#7F77DD", bg:"rgba(127,119,221,0.08)", desc:"Exploración y definición de qué se construye y por qué."},
+    {key:"diseno",    label:"Diseño",         color:"#378ADD", bg:"rgba(55,138,221,0.08)",  desc:"UX/UI, flujos y especificaciones antes de desarrollo."},
+    {key:"desarrollo",label:"Desarrollo",     color:"#BA7517", bg:"rgba(186,117,23,0.08)",  desc:"Construcción e implementación del feature."},
+    {key:"validacion",label:"Validación op.", color:"#1D9E75", bg:"rgba(29,158,117,0.08)",  desc:"Prueba en ambiente productivo con equipo interno."},
+  ];
+  var legend="<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:10px;margin-bottom:20px'>"
+    +"<span style='font-size:11px;font-weight:600;color:#9c9a92;margin-right:2px'>Fases:</span>"
+    +phaseDefs.map(function(ph){
+      return "<div style='display:flex;align-items:center;gap:5px;font-size:12px;color:#5f5e5a'>"
+        +"<div style='width:12px;height:12px;border-radius:3px;background:"+ph.color+"'></div>"+ph.label+"</div>";
+    }).join("")
+    +"<div style='display:flex;align-items:center;gap:5px;font-size:12px;color:#5f5e5a'>"
+    +"<div style='width:12px;height:12px;border-radius:3px;background:#E24B4A'></div>Bloqueado</div>"
+    +"</div>";
+
+  var columns=phaseDefs.map(function(ph){
+    var items=Q2_ITEMS.filter(function(it){
+      if(!it.phases) return false;
+      if(it.bloqueado && it.phases[ph.key]) return true;
+      if(!it.bloqueado && it.phases[ph.key]) return true;
+      return false;
+    });
+    var blockedItems = ph.key==="desarrollo" ? Q2_ITEMS.filter(function(it){
+      return it.bloqueado && !(it.phases && it.phases[ph.key]);
+    }) : [];
+
+    var makeCard=function(it, isBlocked){
+      var pc=PC[it.prod]||"#888";
+      var pl=PL[it.prod]||it.prod;
+      var phData=it.phases?it.phases[ph.key]:null;
+      var bc=isBlocked?"#E24B4A":ph.color;
+      var bg=isBlocked?"rgba(226,75,74,0.06)":ph.bg;
+      return "<div style='background:"+bg+";border-left:3px solid "+bc+";border-top:1px solid rgba(0,0,0,0.05);border-right:1px solid rgba(0,0,0,0.05);border-bottom:1px solid rgba(0,0,0,0.05);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:8px'>"
+        +"<div style='display:flex;align-items:center;gap:6px;margin-bottom:4px'>"
+        +"<span style='font-size:10px;font-weight:700;color:"+pc+";text-transform:uppercase;letter-spacing:.04em'>"+pl+"</span>"
+        +(isBlocked?"<span style='font-size:10px;font-weight:700;padding:1px 7px;border-radius:10px;background:#E24B4A;color:#fff'>Bloqueado</span>":"")
+        +"</div>"
+        +"<div style='font-size:12px;font-weight:600;color:#1c1c1a;margin-bottom:4px;line-height:1.4'>"+it.title+"</div>"
+        +(isBlocked && it.blockedReason?"<div style='font-size:11px;color:#791F1F;line-height:1.5'>"+it.blockedReason+"</div>":"")
+        +(phData && phData.detail?"<div style='font-size:11px;color:#5f5e5a;line-height:1.5;margin-bottom:3px'>"+phData.detail+"</div>":"")
+        +(phData && phData.depends?"<div style='font-size:10px;color:#9c9a92;font-style:italic'>Depende de: "+phData.depends+"</div>":"")
+        +(it.note?"<div style='font-size:10px;color:"+pc+";margin-top:4px;font-style:italic'>"+it.note+"</div>":"")
+        +"</div>";
+    };
+
+    return "<div style='flex:1;min-width:210px'>"
+      +"<div style='padding:10px 12px;background:"+ph.color+";border-radius:8px 8px 0 0'>"
+      +"<div style='font-size:13px;font-weight:700;color:#fff'>"+ph.label+"</div>"
+      +"<div style='font-size:11px;color:rgba(255,255,255,.75);margin-top:2px'>"+ph.desc+"</div>"
+      +"<div style='font-size:11px;color:rgba(255,255,255,.9);margin-top:4px;font-weight:600'>"+items.length+" features</div>"
+      +"</div>"
+      +"<div style='background:rgba(0,0,0,0.02);border:1px solid rgba(0,0,0,0.06);border-top:none;border-radius:0 0 8px 8px;padding:10px;min-height:80px'>"
+      +items.map(function(it){return makeCard(it,false);}).join("")
+      +blockedItems.map(function(it){return makeCard(it,true);}).join("")
+      +"</div></div>";
+  }).join("");
+
+  return "<div class='card' style='margin-bottom:16px'>"
+    +"<div style='font-size:15px;font-weight:600;margin-bottom:4px'>Q2 2026 — Detalle de fases por feature</div>"
+    +"<div style='font-size:13px;color:var(--text2);line-height:1.7'>Cada feature puede estar en múltiples fases simultáneamente. Los features bloqueados aparecen en la columna Desarrollo para visibilidad del equipo.</div>"
+    +"</div>"
+    +legend
+    +"<div style='display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap'>"+columns+"</div>";
+}
+
+function gv(v,btn){
+  CV=v;
+  document.querySelectorAll(".ntab").forEach(function(t){t.classList.remove("on");});
+  if(btn)btn.classList.add("on");
+  renderMain();
+}
+
+function renderMain(){
+  var m=document.getElementById("main"),h="";
+  if(CV==="vision") h=renderVision();
+  else if(CV==="cms") h=renderProduct("cms");
+  else if(CV==="driver") h=renderProduct("driver");
+  else if(CV==="partner") h=renderProduct("partner");
+  else if(CV==="b2b") h=renderProduct("b2b");
+  else if(CV==="app") h=renderProduct("app");
+  else if(CV==="ai") h=renderAI();
+  else if(CV==="roadmap") h=renderRoadmap();
+  else if(CV==="q2detail") h=renderQ2Detail();
+  document.getElementById("main").innerHTML=h;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+renderMain();
+</script>
+</body>
+</html>
